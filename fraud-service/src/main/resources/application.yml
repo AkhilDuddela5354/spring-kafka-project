@@ -1,4 +1,21 @@
-
 spring:
-  kafka:
-    bootstrap-servers: localhost:9092
+  application:
+    name: fraud-service
+  config:
+    import: optional:configserver:http://${CONFIG_SERVER_HOST:localhost}:${CONFIG_SERVER_PORT:8888}
+
+server:
+  port: 8083
+
+kafka:
+  bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+  topics:
+    order-events: order-events
+    fraud-events: fraud-events
+  fraud:
+    amount-threshold: 50000
+
+logging:
+  level:
+    com.microservices: INFO
+    org.springframework.kafka: INFO

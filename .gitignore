@@ -1,1 +1,33 @@
-/.idea/
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# Build outputs
+target/
+**/target/
+build/
+**/build/
+out/
+
+# Angular
+angular-app/node_modules/
+angular-app/dist/
+angular-app/.angular/
+angular-app/npm-debug.log*
+angular-app/.npm
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.local
+*.local

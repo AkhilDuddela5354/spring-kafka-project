@@ -1,4 +1,40 @@
-
 spring:
-  kafka:
-    bootstrap-servers: localhost:9092
+  application:
+    name: order-service
+  config:
+    import: optional:configserver:http://${CONFIG_SERVER_HOST:localhost}:${CONFIG_SERVER_PORT:8888}
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/order_db
+    username: ${MYSQL_USER:order_user}
+    password: ${MYSQL_PASSWORD:order_pass}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+    defer-datasource-initialization: true
+
+server:
+  port: 8081
+
+kafka:
+  bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+  topics:
+    order-events: order-events
+    inventory-events: inventory-events
+    fraud-events: fraud-events
+  consumer:
+    retry:
+      max-attempts: 3
+      backoff-ms: 1000
+    dlt:
+      inventory-events: inventory-events.DLT
+      fraud-events: fraud-events.DLT
+
+logging:
+  level:
+    com.microservices: INFO
+    org.springframework.kafka: INFO

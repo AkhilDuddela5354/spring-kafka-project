@@ -1,0 +1,53 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>Create Order</mat-card-title>
+    <mat-card-subtitle>Submit a new order for inventory and fraud validation</mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Product ID</mat-label>
+        <input matInput type="number" formControlName="productId" placeholder="e.g. 101">
+        @if (form.get('productId')?.hasError('required')) {
+          <mat-error>Product ID is required</mat-error>
+        }
+        @if (form.get('productId')?.hasError('min')) {
+          <mat-error>Product ID must be at least 1</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Quantity</mat-label>
+        <input matInput type="number" formControlName="quantity" placeholder="e.g. 2">
+        @if (form.get('quantity')?.hasError('required')) {
+          <mat-error>Quantity is required</mat-error>
+        }
+        @if (form.get('quantity')?.hasError('min')) {
+          <mat-error>Quantity must be at least 1</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Amount</mat-label>
+        <input matInput type="number" formControlName="amount" placeholder="e.g. 2000">
+        @if (form.get('amount')?.hasError('required')) {
+          <mat-error>Amount is required</mat-error>
+        }
+        @if (form.get('amount')?.hasError('min')) {
+          <mat-error>Amount must be positive</mat-error>
+        }
+      </mat-form-field>
+
+      @if (error) {
+        <p class="error-message">{{ error }}</p>
+      }
+
+      <div class="actions">
+        <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid || loading">
+          {{ loading ? 'Creating...' : 'Create Order' }}
+        </button>
+        <a mat-stroked-button routerLink="/orders">Cancel</a>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>

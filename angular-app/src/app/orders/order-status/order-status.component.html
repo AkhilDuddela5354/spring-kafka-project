@@ -1,0 +1,82 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>Order Status</mat-card-title>
+    <mat-card-subtitle>Order details and current status (updates when inventory and fraud checks complete)</mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    @if (loading) {
+      <mat-spinner diameter="40"></mat-spinner>
+    } @else if (order) {
+      <div class="detail-grid">
+        <div class="detail-item">
+          <span class="label">Order ID</span>
+          <span class="value">{{ order.id }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Product ID</span>
+          <span class="value">{{ order.productId }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Quantity</span>
+          <span class="value">{{ order.quantity }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Amount</span>
+          <span class="value">{{ order.amount | number }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Status</span>
+          <mat-chip [color]="getStatusColor(order.status)" selected>{{ order.status }}</mat-chip>
+          @if (order.status === 'PENDING' && polling) {
+            <span class="polling-hint">(refreshing...)</span>
+          }
+        </div>
+        @if (order.status === 'PENDING' || order.status === 'PENDING_MANUAL_REVIEW') {
+          <div class="manual-review-actions">
+            @if (order.status === 'PENDING_MANUAL_REVIEW') {
+              <p class="review-message">Inventory and Fraud approved. Approve or reject this order.</p>
+            } @else {
+              <p class="review-message">You can approve or reject this order now. (Checks may still be in progress.)</p>
+            }
+            @if (actionError) {
+              <p class="action-error">{{ actionError }}</p>
+            }
+            <div class="action-buttons">
+              <button mat-flat-button color="primary" (click)="approve()" [disabled]="actionInProgress">
+                {{ actionInProgress ? 'Processing...' : 'Approve' }}
+              </button>
+              <button mat-flat-button color="warn" (click)="reject()" [disabled]="actionInProgress">
+                Reject
+              </button>
+            </div>
+          </div>
+        }
+        <div class="detail-item">
+          <span class="label">Created</span>
+          <span class="value">{{ order.createdAt | date:'medium' }}</span>
+        </div>
+      </div>
+      @if (flow) {
+        <div class="flow-section">
+          <h3>Event flow (services talking via Kafka)</h3>
+          <div class="flow-results">
+            <span class="flow-badge">Inventory: {{ flow.inventoryResult }}</span>
+            <span class="flow-badge">Fraud: {{ flow.fraudResult }}</span>
+          </div>
+          <mat-list class="flow-steps">
+            @for (step of flow.steps; track step) {
+              <mat-list-item>{{ step }}</mat-list-item>
+            }
+          </mat-list>
+        </div>
+      }
+      <div class="actions">
+        <a mat-flat-button color="primary" routerLink="/orders">Back to List</a>
+        <a mat-stroked-button routerLink="/orders/create">Create Another</a>
+      </div>
+    } @else {
+      <p>Order not found.</p>
+      <a mat-button routerLink="/orders">Back to List</a>
+    }
+  </mat-card-content>
+</mat-card>

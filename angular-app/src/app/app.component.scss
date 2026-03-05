@@ -1,0 +1,15 @@
+mat-toolbar {
+  a {
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+  }
+  a.active {
+    font-weight: bold;
+  }
+}
+.spacer {
+  flex: 1 1 auto;
+}
+main {
+  padding: 1.5rem;
+}

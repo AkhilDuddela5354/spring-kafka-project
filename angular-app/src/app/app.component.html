@@ -1,0 +1,9 @@
+<mat-toolbar color="primary">
+  <span>{{ title }}</span>
+  <span class="spacer"></span>
+  <a mat-button routerLink="/orders" routerLinkActive="active">Orders</a>
+  <a mat-button routerLink="/orders/create" routerLinkActive="active">Create Order</a>
+</mat-toolbar>
+<main>
+  <router-outlet />
+</main>
